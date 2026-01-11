@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body class="login-user">
+    <div class="login-container">
+      <form class="login-card" onsubmit="login(event)">
+        <h1>Welcome Back 👋</h1>
+        <p class="subtitle">Please login to your account</p>
+
+        <div class="input-group">
+          <label>Email</label>
+          <input
+            type="email"
+            id="loginEmail"
+            placeholder="Enter your email"
+            required
+            autofocus
+          />
+        </div>
+
+        <div class="input-group password-group">
+          <label>Password</label>
+          <div class="password-wrapper">
+            <input
+              type="password"
+              id="loginPassword"
+              placeholder="Enter your password"
+              required
+            />
+            <span class="toggle-password" onclick="togglePassword()">👁️</span>
+          </div>
+        </div>
+
+        <button type="submit" class="login-btn">Login</button>
+      </form>
+    </div>
+
+    <script>
+      function login(event) {
+        event.preventDefault();
+        let email = document.getElementById("loginEmail").value.trim();
+        let password = document.getElementById("loginPassword").value;
+        let user = JSON.parse(localStorage.getItem("user"));
+
+        if (!user) {
+          alert("No account found. Please signup first.");
+          return;
+        }
+
+        if (email === user.email && password === user.password) {
+          localStorage.setItem("isLoggedIn", "true");
+          alert("Login Successful");
+          window.location.href = "menu.html";
+        } else {
+          alert("Invalid Email or Password");
+        }
+      }
+      function togglePassword() {
+        const passwordInput = document.getElementById("loginPassword");
+        const toggleIcon = document.querySelector(".toggle-password");
+
+        if (passwordInput.type === "password") {
+          passwordInput.type = "text";
+          toggleIcon.textContent = "🙈";
+        } else {
+          passwordInput.type = "password";
+          toggleIcon.textContent = "👁️";
+        }
+      }
+    </script>
+  </body>
+</html>

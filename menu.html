@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manu....</title>
+    <link rel="stylesheet" href="menu.css" />
+  </head>
+  <body>
+    <header id="headermenu">
+      <h1>Food Express</h1>
+      <input class="search-box" type="search" placeholder="Search Items....." />
+      <div class="categories">
+        <button onclick="filterMenu('all')">All</button>
+        <button onclick="filterMenu('pizza')">Pizza</button>
+        <button onclick="filterMenu('burger')">Burger</button>
+        <button onclick="filterMenu('drink')">Drinks</button>
+        <button onclick="filterMenu('dessert')">Dessert</button>
+        <button onclick="filterMenu('snacks')">Snacks</button>
+        <button onclick="filterMenu('veg')">Veg</button>
+        <button onclick="filterMenu('non-veg')">Non_Veg</button>
+      </div>
+      <!-- CART BUTTON -->
+      <button id="cart-btn">🛒 Cart (<span id="cart-count">0</span>)</button>
+
+      <!-- CART SIDEBAR -->
+      <div id="cart-sidebar">
+        <h2>Your Cart</h2>
+        <div id="cart-items"></div>
+        <h3>Total: ₹<span id="cart-total">0</span></h3>
+        <button onclick="checkout()">Checkout</button>
+        <button onclick="toggleCart()">Close</button>
+      </div>
+    </header>
+    <main>
+      <section class="menu">
+        <div class="menu-item pizza">
+          <img src="images/margherita.jpg" alt="pizza" />
+          <h3>margherita-Pizza</h3>
+          <p>cheese, tomato, fresh basil</p>
+          <span class="price">&#8377;109</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item pizza">
+          <img src="images/cheese_volcano_bbq_chicken.jpg" alt="pizza" />
+          <h3>cheese_volcano_bbq_chicken</h3>
+          <p>cheese , Chicken, fresh, melting cheese</p>
+          <span class="price">&#8377;269</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item pizza">
+          <img src="images/corn_pizza.jpeg" alt="pizza" />
+          <h3>Corn pizza</h3>
+          <p>cheese , Corn, fresh, melting cheese</p>
+          <span class="price">&#8377;119</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item pizza">
+          <img src="images/pepper_barbecue_chicken.jpg" alt="pizza" />
+          <h3>Pepper barbecue chicken</h3>
+          <p>cheese , Chicken, fresh, melting cheese</p>
+          <span class="price">&#8377;179</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item pizza">
+          <img src="images/pepperoni_pizza.webp" alt="pizza" />
+          <h3>Pepperoni pizza</h3>
+          <p>cheese , Chicken, fresh, melting cheese</p>
+          <span class="price">&#8377;149</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item pizza">
+          <img src="images/spiced_double_chicken.jpg" alt="pizza" />
+          <h3>Spiced double chicken</h3>
+          <p>cheese , Chicken, fresh, melting cheese</p>
+          <span class="price">&#8377;189</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item pizza">
+          <img src="images/Chicken_sausage.avif" alt="pizza" />
+          <h3>Chicken sausage</h3>
+          <p>cheese , Chicken, fresh, melting cheese</p>
+          <span class="price">&#8377;169</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item pizza">
+          <img src="images/veg-pizza.png" alt="pizza" />
+          <h3>Veggies-pizza</h3>
+          <p>cheese , onion,, fresh, melting cheese</p>
+          <span class="price">&#8377;189</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item burger">
+          <img src="images/veg-burger.jpg" alt="Burger" />
+          <h3>veg-burger</h3>
+          <p>cheese , Tomato,Onion ,Lettuce,fresh, melting cheese</p>
+          <span class="price">&#8377;49</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item burger">
+          <img src="images/cheeseburger.jpg" alt="Burger" />
+          <h3>Cheese Burger</h3>
+          <p>cheese , veggis,fresh, melting cheese</p>
+          <span class="price">&#8377;79</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item burger">
+          <img src="images/chicken-burger.jpg" alt="Burger" />
+          <h3>Chicken Burger</h3>
+          <p>cheese , Chicken,fresh,</p>
+          <span class="price">&#8377;129</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item burger">
+          <img src="images/double chicken burger.png" alt="Burger" />
+          <h3>Double Chicken Petty Burger</h3>
+          <p>cheese , Chicken , sause , fresh</p>
+          <span class="price">&#8377;149</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item burger">
+          <img src="images/sindwich burger.jpg" alt="Burger" />
+          <h3>Sandwich-Veg Burger</h3>
+          <p>cheese , veggis , Lettuce , fresh , melting cheese</p>
+          <span class="price">&#8377;59</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item burger">
+          <img src="images/tomatoes-onion burger.webp" alt="Burger" />
+          <h3>Tomato-Onion Burger</h3>
+          <p>cheese , veggis , Lettuce , fresh , Tomato , Onion</p>
+          <span class="price">&#8377;79</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item burger">
+          <img src="images/double patty chicken bueger.avif" alt="Burger" />
+          <h3>Sandwich-Veg Burger</h3>
+          <p>cheese , Chicken , fresh , Double Patty , Melting Cheese</p>
+          <span class="price">&#8377;99</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item burger">
+          <img src="images/grill chicken whopper deluxe.avif" alt="Burger" />
+          <h3>Grill Chicken Whopper Deluxe Burger</h3>
+          <p>
+            cheese , Chicken , fresh , melting cheese , mayonnaise , Ketchup
+          </p>
+          <span class="price">&#8377;139</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item burger">
+          <img src="images/korean spicy paneer burger.avif" alt="Burger" />
+          <h3>Korean Spicy Panner Burger</h3>
+          <p>
+            cheese , veggis , Lettuce , fresh , melting cheese , Panner , Onion
+            , Mustard
+          </p>
+          <span class="price">&#8377;119</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item drink">
+          <img src="images/cocacola drinks.jpg" alt="Drinks" />
+          <h3>Coca-Cola</h3>
+          <p>Coca-Cola , 250Ml ,Zero Sugger</p>
+          <span class="price">&#8377;40</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item drink">
+          <img src="images/coffee drinks.jpg" alt="Drinks" />
+          <h3>Cappuccino</h3>
+          <p>Espresso , Steamed Milk , And a Layar Of Foam</p>
+          <span class="price">&#8377;129</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item drink">
+          <img src="images/coldcoffee drinks.avif" alt="Drinks" />
+          <h3>Cold coffee</h3>
+          <p>Cold Coffee , Testy Ice-Cubes</p>
+          <span class="price">&#8377;99</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item drink">
+          <img src="images/colacolamini.jpg" alt="Drinks" />
+          <h3>Coca-Cola</h3>
+          <p>Coca-Cola , 200Ml ,Zero Sugger</p>
+          <span class="price">&#8377;20</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item drink">
+          <img src="images/fresh orange juice drinks.jpg" alt="Drinks" />
+          <h3>Orange Juice</h3>
+          <p>Fresh Juice , Orange , With Zero Sugger</p>
+          <span class="price">&#8377;99</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item drink">
+          <img src="images/mango juice drinks.jpg" alt="Drinks" />
+          <h3>Mango juice</h3>
+          <p>Fresh , Mango Juice , With Zero Sugger</p>
+          <span class="price">&#8377;99</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item drink">
+          <img src="images/milan juice drinks.jpg" alt="Drinks" />
+          <h3>WaterMelon Juice</h3>
+          <p>Fresh Juice , 250Ml , With Zero Sugger</p>
+          <span class="price">&#8377;99</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item drink">
+          <img src="images/monster drinks.jpg" alt="Drinks" />
+          <h3>Monster</h3>
+          <p>Monster , 250Ml</p>
+          <span class="price">&#8377;65</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item drink">
+          <img src="images/mountaindew can drinks.jpg" alt="Drinks" />
+          <h3>MountainDew</h3>
+          <p>MountainDew , 250Ml</p>
+          <span class="price">&#8377;35</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item drink">
+          <img src="images/sprite can drinks.jpg" alt="Drinks" />
+          <h3>Sprite</h3>
+          <p>Sprite , 250Ml</p>
+          <span class="price">&#8377;40</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item drink">
+          <img src="images/bisleri.webp" alt="Drinks" />
+          <h3>Bisleri</h3>
+          <p>Water, 250Ml</p>
+          <span class="price">&#8377;10</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item drink">
+          <img src="images/water.avif" alt="Drinks" />
+          <h3>Kinley</h3>
+          <p>Water , 1Lit</p>
+          <span class="price">&#8377;20</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item dessert">
+          <img src="images/360 icecream with chocolate.jpg" alt="Dessert" />
+          <h3>Chocolate Cake</h3>
+          <p>Cake , Chocolate</p>
+          <span class="price">&#8377;99</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item dessert">
+          <img src="images/berry-cheesecake.jpg" alt="Dessert" />
+          <h3>Berry-Cheesecake</h3>
+          <p>Cake , Cheesecake</p>
+          <span class="price">&#8377;169</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item dessert">
+          <img src="images/besan laddu.jpg" alt="Dessert" />
+          <h3>Besan Laddu</h3>
+          <p>Laddu , Besan</p>
+          <span class="price">&#8377;99</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item dessert">
+          <img src="images/cake with icecream.jpg" alt="Dessert" />
+          <h3>IceCream Cake</h3>
+          <p>Cake , Chocolate , Icecream</p>
+          <span class="price">&#8377;139</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item dessert">
+          <img src="images/canberry falevor icecrem.jpg" alt="Dessert" />
+          <h3>CanBerry IceCream</h3>
+          <p>IceCream , CanBerry</p>
+          <span class="price">&#8377;119</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item dessert">
+          <img src="images/cupcake.jpg" alt="Dessert" />
+          <h3>Cup Cake</h3>
+          <p>Cake , Chocolate,Butter soctch Touch</p>
+          <span class="price">&#8377;79</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item dessert">
+          <img src="images/donald.jpg" alt="Dessert" />
+          <h3>Donut Cake</h3>
+          <p>Donut Cake , Chocolate and vanilla</p>
+          <span class="price">&#8377;149</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item dessert">
+          <img src="images/gulab zamun.jpg" alt="Dessert" />
+          <h3>Gulab Jamun</h3>
+          <p>Sweet, Fresh</p>
+          <span class="price">&#8377;150</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item dessert">
+          <img src="images/jalebi.jpg" alt="Dessert" />
+          <h3>Jalebi</h3>
+          <p>Sweet ,Fresh</p>
+          <span class="price">&#8377;40</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item dessert">
+          <img src="images/kaju katli.jpg" alt="Dessert" />
+          <h3>Kaju Katli</h3>
+          <p>Sweet ,Fresh</p>
+          <span class="price">&#8377;349</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item dessert">
+          <img src="images/laddu.jpg" alt="Dessert" />
+          <h3>Laddu</h3>
+          <p>Sweet ,Fresh</p>
+          <span class="price">&#8377;149</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item dessert">
+          <img src="images/pan cake.jpg" alt="Dessert" />
+          <h3>Pan cake</h3>
+          <p>Sweet ,Fresh , Cake</p>
+          <span class="price">&#8377;59</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item dessert">
+          <img src="images/pudding.jpg" alt="Dessert" />
+          <h3>Pudding</h3>
+          <p>Sweet ,Fresh</p>
+          <span class="price">&#8377;139</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item dessert">
+          <img src="images/rasmalai.jpg" alt="Dessert" />
+          <h3>Rasmalai</h3>
+          <p>Sweet ,Fresh</p>
+          <span class="price">&#8377;249</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item dessert">
+          <img src="images/Rasugulla.jpg" alt="Dessert" />
+          <h3>Rasugulla</h3>
+          <p>Sweet ,Fresh</p>
+          <span class="price">&#8377;139</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item snacks">
+          <img src="images/Bread chaat.jpg" alt="Snacks" />
+          <h3>Bread Chaat</h3>
+          <p>Bread , Chaat , Fresh , Hot</p>
+          <span class="price">&#8377;69</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item snacks">
+          <img src="images/Chips.jpg" alt="Snacks" />
+          <h3>Chips</h3>
+          <p>Patato Chips , salty, Testy</p>
+          <span class="price">&#8377;29</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item snacks">
+          <img src="images/corn-chaat-masala.jpg" alt="Snacks" />
+          <h3>corn-chaat-masala</h3>
+          <p>Corn , Chaat , Fresh , Hot ,Spicy</p>
+          <span class="price">&#8377;89</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item snacks">
+          <img src="images/French fries.jpg" alt="Snacks" />
+          <h3>French Fries</h3>
+          <p>
+            Crispy. Golden. Irresistible. Perfectly fried French fries with a
+            crunchy exterior and soft potato center—made fresh and served hot
+            every time.
+          </p>
+          <span class="price">&#8377;149</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item snacks">
+          <img src="images/Idly.jpg" alt="Snacks" />
+          <h3>Idly</h3>
+          <p>
+            Soft, fluffy idlies steamed to perfection using a traditional
+            recipe. Light, healthy, and served fresh for a comforting meal.
+          </p>
+          <span class="price">&#8377;60</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item snacks">
+          <img src="images/masala Chips.jpg" alt="Snacks" />
+          <h3>Masala Chips</h3>
+          <p>Fresh , Hot ,Spicy</p>
+          <span class="price">&#8377;50</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item snacks">
+          <img src="images/Mixture.jpg" alt="Snacks" />
+          <h3>Mixture</h3>
+          <p>
+            A flavorful medley of crunchy sev, roasted nuts, and spices, tossed
+            with curry leaves for an authentic South Indian snack experience.
+          </p>
+          <span class="price">&#8377;80</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item snacks">
+          <img src="images/Pani Puri.jpg" alt="Snacks" />
+          <h3>Pani Puri</h3>
+          <p>
+            Crispy puris, spicy filling, tangy mint pani—one bite, pure bliss.
+          </p>
+          <span class="price">&#8377;70</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item snacks">
+          <img src="images/Papdi chaat.jpg" alt="Snacks" />
+          <h3>Papdi Chaat</h3>
+          <p>
+            Crunchy papdi topped with potatoes, chickpeas, yogurt, and tangy
+            chutneys.
+          </p>
+          <span class="price">&#8377;140</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item snacks">
+          <img src="images/Pasta.jpg" alt="Snacks" />
+          <h3>Pasta</h3>
+          <p>
+            Delicious pasta tossed in a flavorful sauce with herbs and veggies.
+          </p>
+          <span class="price">&#8377;130</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item snacks">
+          <img src="images/Popcorn.jpg" alt="Snacks" />
+          <h3>Popcorn</h3>
+          <p>
+            Light, crunchy, and freshly popped popcorn—perfect for anytime
+            snacking.
+          </p>
+          <span class="price">&#8377;60</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item snacks">
+          <img src="images/Samosa.jpg" alt="Snacks" />
+          <h3>Samosa</h3>
+          <p>Crispy samosas stuffed with spiced potato filling.</p>
+          <span class="price">&#8377;40</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item snacks">
+          <img src="images/White sause pasta.jpg" alt="Snacks" />
+          <h3>White Sause Pasta</h3>
+          <p>
+            Creamy white sauce pasta cooked to perfection with herbs and
+            veggies.
+          </p>
+          <span class="price">&#8377;260</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item snacks">
+          <img src="images/spaghetti-nodals snacks.jpg" alt="Snacks" />
+          <h3>Spaghetti Nodals</h3>
+          <p>
+            Long, perfectly cooked spaghetti noodles tossed in a flavorful sauce
+            and seasoned with herbs for a satisfying meal.
+          </p>
+          <span class="price">&#8377;170</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item veg">
+          <img src="images/Aalu matar curry.jpg" alt="Veg" />
+          <h3>Aalu matar Curry</h3>
+          <p>Tender potatoes and green peas in a flavorful, spiced gravy.</p>
+          <span class="price">&#8377;120</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item veg">
+          <img src="images/Allu gobhi curry.jpg" alt="Veg" />
+          <h3>Aalu Gobhi Curry</h3>
+          <p>Tender potatoes and cauliflower in a savory, spiced gravy.</p>
+          <span class="price">&#8377;120</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item veg">
+          <img src="images/butter nan roti.jpg" alt="Veg" />
+          <h3>Butter Naan</h3>
+          <p>Soft, buttery naan—perfectly baked and full of flavor.</p>
+          <span class="price">&#8377;120</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item veg">
+          <img src="images/chickpea-curry.jpg" alt="Veg" />
+          <h3>Chickpea Curry</h3>
+          <p>
+            Chana Curry perfectly cooked chickpeas in a rich, aromatic gravy, a
+            classic vegetarian favorite.
+          </p>
+          <span class="price">&#8377;140</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item veg">
+          <img src="images/chole bhature.jpg" alt="Veg" />
+          <h3>Chole Bhature</h3>
+          <p>Fluffy bhature served with spicy, flavorful chickpeas.</p>
+          <span class="price">&#8377;120</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item veg">
+          <img src="images/chole Kulche.jpg" alt="Veg" />
+          <h3>Chole kulche</h3>
+          <p>Soft kulchas served with spicy chickpeas in a flavorful gravy.</p>
+          <span class="price">&#8377;170</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item veg">
+          <img src="images/dal makhani.jpg" alt="Veg" />
+          <h3>Dal Makhani</h3>
+          <p>Rich, creamy lentils cooked with butter and spices.</p>
+          <span class="price">&#8377;160</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item veg">
+          <img src="images/greek salad.jpg" alt="Veg" />
+          <h3>Greek Salad</h3>
+          <p>
+            Crisp vegetables, feta, and olives tossed in a light, flavorful
+            dressing.
+          </p>
+          <span class="price">&#8377;160</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item veg">
+          <img src="images/kadai-paneer.jpg" alt="Veg" />
+          <h3>kadai-paneer</h3>
+          <p>
+            Paneer cooked with bell peppers and onions in a spicy, flavorful
+            gravy.
+          </p>
+          <span class="price">&#8377;240</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item veg">
+          <img src="images/Paneer chilli.jpg" alt="Veg" />
+          <h3>paneer chilli</h3>
+          <p>
+            Paneer cooked with bell peppers and onions in a spicy, flavorful.
+          </p>
+          <span class="price">&#8377;240</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item veg">
+          <img src="images/mashroom butter masala.jpg" alt="Veg" />
+          <h3>Mashroom Butter Masala</h3>
+          <p>Mushrooms in a creamy, buttery, spiced tomato gravy.</p>
+          <span class="price">&#8377;230</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item veg">
+          <img src="images/mashroom chilli.webp" alt="Veg" />
+          <h3>Mashroom chilli</h3>
+          <p>Spicy, tangy mushrooms stir-fried with peppers and onions.</p>
+          <span class="price">&#8377;220</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item veg">
+          <img src="images/mix veg curry.jpg" alt="Veg" />
+          <h3>Mix Veg Curry</h3>
+          <p>
+            Mixed Vegetable Curry a vibrant medley of seasonal vegetables
+            simmered in a rich, aromatic gravy for a satisfying and wholesome
+            meal.
+          </p>
+          <span class="price">&#8377;200</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item veg">
+          <img src="images/mashroom curry.jpg" alt="Veg" />
+          <h3>Mashroom Curry</h3>
+          <p>Mushrooms in a flavorful, spiced gravy.</p>
+          <span class="price">&#8377; 180</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item veg">
+          <img src="images/mix veg curry 2.jpg" alt="Veg" />
+          <h3>Mix Veg Curry</h3>
+          <p>
+            Mixed Vegetable Curry a vibrant medley of seasonal vegetables
+            simmered in a rich, aromatic gravy for a satisfying and wholesome
+            meal.
+          </p>
+          <span class="price">&#8377;200</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item veg">
+          <img src="images/paneer tikka.jpg" alt="Veg" />
+          <h3>Paneer Tikka</h3>
+          <p>Grilled paneer cubes marinated in spices and herbs.</p>
+          <span class="price">&#8377;220</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item veg">
+          <img src="images/paneer-butter-masala-1.webp" alt="Veg" />
+          <h3>Paneer Butter Masala</h3>
+          <p>
+            succulent paneer in a rich, buttery tomato gravy with aromatic
+            spices, perfect with naan or rice for a hearty and comforting meal.
+          </p>
+          <span class="price">&#8377;200</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item veg">
+          <img src="images/plain naan roti.jpg" alt="Veg" />
+          <h3>Plain Naan</h3>
+          <p>Soft, fluffy tandoori naan—perfect with any curry.</p>
+          <span class="price">&#8377;80</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item veg">
+          <img src="images/Tawa Roti.jpg" alt="Veg" />
+          <h3>Tawa Rooti</h3>
+          <p>
+            4 pic, freshly prepared, golden-roasted, and soft, offering a
+            comforting and authentic Indian bread experience.
+          </p>
+          <span class="price">&#8377;50</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item veg">
+          <img src="images/Veg briyani Spicy.jpg" alt="Veg" />
+          <h3>Veg Briyani spicy</h3>
+          <p>
+            perfectly cooked basmati rice tossed with fresh vegetables and
+            aromatic spices, creating a colorful, flavorful, and hearty meal.
+          </p>
+          <span class="price">&#8377;200</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item veg">
+          <img src="images/veg Briyani.jpg" alt="Veg" />
+          <h3>Veg Briyani</h3>
+          <p>
+            perfectly cooked basmati rice tossed with fresh vegetables and
+            aromatic spices, creating a colorful, flavorful, and hearty meal.
+          </p>
+          <span class="price">&#8377;180</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item veg">
+          <img src="images/veg manturian chilli.jpg" alt="Veg" />
+          <h3>Veg manchurian</h3>
+          <p>
+            Crispy vegetable balls tossed in a savory, tangy Indo-Chinese
+            sauce—a perfect blend of flavors and textures.
+          </p>
+          <span class="price">&#8377;170</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item veg">
+          <img src="images/veg salad.jpg" alt="Veg" />
+          <h3>Veg Salad</h3>
+          <p>
+            Fresh, crisp vegetables tossed into a healthy, refreshing salad.
+          </p>
+          <span class="price">&#8377;120</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item veg">
+          <img src="images/Veg soup.jpg" alt="Veg" />
+          <h3>Veg Soup</h3>
+          <p>Fresh, crisp vegetables tossed into a healthy, refreshing soup.</p>
+          <span class="price">&#8377;80</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item veg">
+          <img src="images/Veg Thali.jpg" alt="Veg" />
+          <h3>Shahi Veg Thali</h3>
+          <p>
+            A complete vegetarian meal with curries, rice, roti, and
+            accompaniments.
+          </p>
+          <span class="price">&#8377;399</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item veg">
+          <img src="images/veg thali2.jpg" alt="Veg" />
+          <h3>Veg Thali</h3>
+          <p>
+            A complete vegetarian meal with curries, rice, roti, and
+            accompaniments.
+          </p>
+          <span class="price">&#8377;299</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item non-veg">
+          <img src="images/afghani-chicken-malai-tikka.jpg" alt="Non_Veg" />
+          <h3>Afghani chicken malai tikka</h3>
+          <p>
+            Creamy, mildly spiced chicken tikka grilled to perfection with rich
+            cashew and fresh cream flavors.
+          </p>
+          <span class="price">&#8377;399</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item non-veg">
+          <img src="images/Chicken 65.jpg" alt="Non_Veg" />
+          <h3>Chicken 65</h3>
+          <p>
+            Crispy, spicy fried chicken tossed with curry leaves, garlic, and
+            bold South Indian spices.
+          </p>
+          <span class="price">&#8377;320</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item non-veg">
+          <img src="images/chicken briyani 1.jpg" alt="Non_Veg" />
+          <h3>Chicken Briyani</h3>
+          <p>
+            Fragrant basmati rice layered with tender chicken, slow-cooked with
+            aromatic spices and herbs.
+          </p>
+          <span class="price">&#8377;239</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item non-veg">
+          <img src="images/chicken briyani.jpg" alt="Non_Veg" />
+          <h3>Chicken Briyani</h3>
+          <p>
+            Fragrant basmati rice layered with tender chicken, slow-cooked with
+            aromatic spices and herbs.
+          </p>
+          <span class="price">&#8377;299</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item non-veg">
+          <img src="images/chicken butter masala.jpg" alt="Non_Veg" />
+          <h3>Chicken Butter masala</h3>
+          <p>
+            Tender chicken cooked in a rich, creamy tomato gravy with butter and
+            mild spices.
+          </p>
+          <span class="price">&#8377;249</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item non-veg">
+          <img src="images/chicken curry.jpg" alt="Non_Veg" />
+          <h3>Chicken Curry</h3>
+          <p>
+            Tender chicken simmered in a flavorful onion-tomato gravy with
+            traditional spices.
+          </p>
+          <span class="price">&#8377;299</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item non-veg">
+          <img src="images/Chicken lolipop.jpg" alt="Non_Veg" />
+          <h3>Chicken Lolipop</h3>
+          <p>
+            Juicy chicken wings, frenched and fried till crisp, then coated in a
+            bold, flavorful glaze.
+          </p>
+          <span class="price">&#8377;299</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item non-veg">
+          <img src="images/chicken soup.jpg" alt="Non_Veg" />
+          <h3>Chicken Soup</h3>
+          <p>
+            Light and flavorful chicken soup infused with fresh herbs for a
+            refreshing start.
+          </p>
+          <span class="price">&#8377;299</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item non-veg">
+          <img src="images/Chicken tandoori.jpg" alt="Non_Veg" />
+          <h3>Chicken Tandoori</h3>
+          <p>
+            Juicy, spiced chicken cooked in a tandoor for a rich, smoky flavor.
+          </p>
+          <span class="price">&#8377;299</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item non-veg">
+          <img src="images/chicken-tikka-kabab.webp" alt="Non_Veg" />
+          <h3>Chicken Tika Kabab</h3>
+          <p>
+            Spiced chicken bites, grilled to golden perfection with a smoky
+            aroma.
+          </p>
+          <span class="price">&#8377;299</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item non-veg">
+          <img src="images/egg briyani.jpg" alt="Non_Veg" />
+          <h3>Egg Briyani</h3>
+          <p>
+            Fluffy biryani rice cooked with perfectly boiled eggs and rich,
+            traditional spices.
+          </p>
+          <span class="price">&#8377;129</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item non-veg">
+          <img src="images/egg curry.jpg" alt="Non_Veg" />
+          <h3>Egg Curry</h3>
+          <p>Soft-boiled eggs in a bold, savory gravy bursting with flavor.</p>
+          <span class="price">&#8377;99</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item non-veg">
+          <img src="images/eggs-omelette.png" alt="Non_Veg" />
+          <h3>Egg Omlet</h3>
+          <p>
+            Light, airy omelet with a delicate blend of seasonings for a
+            flavorful bite.
+          </p>
+          <span class="price">&#8377;39</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item non-veg">
+          <img src="images/fish fries 1.jpg" alt="Non_Veg" />
+          <h3>Fish Fry</h3>
+          <p>Spiced fish, fried crisp for a crunchy, mouthwatering bite.</p>
+          <span class="price">&#8377;139</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item non-veg">
+          <img src="images/Fried Chicken.jpg" alt="Non_Veg" />
+          <h3>Fried Chicken</h3>
+          <p>
+            Juicy chicken pieces, perfectly seasoned and fried for a crunchy,
+            flavorful bite.
+          </p>
+          <span class="price">&#8377;169</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item non-veg">
+          <img src="images/mutton briyani.jpg" alt="Non_Veg" />
+          <h3>Mutton Briyani</h3>
+          <p>
+            Succulent mutton cooked with fragrant rice and bold Indian spices.
+          </p>
+          <span class="price">&#8377;449</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item non-veg">
+          <img src="images/Mutton kadhai.jpg" alt="Non_Veg" />
+          <h3>Mutton Kadai</h3>
+          <p>Flavorful mutton cooked in a sizzling, aromatic kadai masala.</p>
+          <span class="price">&#8377;379</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item non-veg">
+          <img src="images/Mutton.jpg" alt="Non_Veg" />
+          <h3>Mutton Curry</h3>
+          <p>
+            Tender mutton slow-cooked in a rich, flavorful gravy with
+            traditional spices.
+          </p>
+          <span class="price">&#8377;349</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item non-veg">
+          <img src="images/non veg thali.jpg" alt="Non_Veg" />
+          <h3>Non-Veg Thali</h3>
+          <p>
+            A delicious assortment of succulent meats, flavorful curries, rice,
+            and accompaniments served together.
+          </p>
+          <span class="price">&#8377;439</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item non-veg">
+          <img src="images/roast chicken.jpg" alt="Non_Veg" />
+          <h3>Roasted Chicken</h3>
+          <p>
+            Golden, succulent roasted chicken with a burst of herbs and spices.
+          </p>
+          <span class="price">&#8377;149</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item non-veg">
+          <img src="images/-non-veg-thali.avif" alt="Non_Veg" />
+          <h3>Non-Veg Thali</h3>
+          <p>
+            A wholesome platter of chicken, mutton, egg, rice, and sides for a
+            complete non-vegetarian meal.
+          </p>
+          <span class="price">&#8377;349</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item non-veg">
+          <img src="images/Chicken butter garlic.avif" alt="Non_Veg" />
+          <h3>Chicken Butter Garlic</h3>
+          <p>Creamy, buttery chicken infused with bold garlic flavors.</p>
+          <span class="price">&#8377;179</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item non-veg">
+          <img src="images/chicken-tikka-masala.avif" alt="Non_Veg" />
+          <h3>Chicken Tikka Masala</h3>
+          <p>Smoky chicken tikka in a luscious, aromatic tomato-based gravy.</p>
+          <span class="price">&#8377;199</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item non-veg">
+          <img src="images/egg-curry 1.avif" alt="Non_Veg" />
+          <h3>Egg Curry</h3>
+          <p>Soft-boiled eggs in a bold, savory gravy full of flavor.</p>
+          <span class="price">&#8377;99</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+        <div class="menu-item non-veg">
+          <img src="images/fish curry.avif" alt="Non_Veg" />
+          <h3>Fish Curry</h3>
+          <p>
+            Fresh fish simmered in a rich, aromatic curry with traditional
+            spices.
+          </p>
+          <span class="price">&#8377;159</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+      </section>
+    </main>
+    <div id="toast"></div>
+    <script>
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+      function toggleCart() {
+        document.getElementById("cart-sidebar").classList.toggle("open");
+      }
+      document.getElementById("cart-btn").addEventListener("click", toggleCart);
+      function addToCart() {
+        const item = event.target.parentElement;
+        const name = item.querySelector("h3").innerText;
+        const price = parseInt(
+          item.querySelector(".price").innerText.replace("₹", "")
+        );
+
+        const existing = cart.find((i) => i.name === name);
+
+        if (existing) {
+          existing.qty += 1;
+          showToast(`➕ Quantity increased: ${name}`);
+        } else {
+          cart.push({ name, price, qty: 1 });
+          showToast(`🛒 Added to cart: ${name}`);
+        }
+
+        saveCart();
+        renderCart();
+      }
+      function saveCart() {
+        localStorage.setItem("cart", JSON.stringify(cart));
+      }
+      function renderCart() {
+        const cartItems = document.getElementById("cart-items");
+        const cartCount = document.getElementById("cart-count");
+        const cartTotal = document.getElementById("cart-total");
+
+        cartItems.innerHTML = "";
+        let total = 0;
+        let count = 0;
+
+        cart.forEach((item, index) => {
+          total += item.price * item.qty;
+          count += item.qty;
+
+          cartItems.innerHTML += `
+      <div>
+        <strong>${item.name}</strong><br>
+        ₹${item.price} x ${item.qty}<br>
+        <button onclick="changeQty(${index},1)">+</button>
+        <button onclick="changeQty(${index},-1)">-</button>
+        <button onclick="removeItem(${index})">Remove</button>
+      </div>
+    `;
+        });
+
+        cartCount.innerText = count;
+        cartTotal.innerText = total;
+      }
+      function removeItem(index) {
+        cart.splice(index, 1);
+        saveCart();
+        renderCart();
+      }
+      function checkout() {
+        if (cart.length === 0) {
+          alert("Cart is empty!");
+          return;
+        }
+
+        window.location.href = "checkout.html";
+      }
+      function filterMenu(category) {
+        const items = document.querySelectorAll(".menu-item");
+        items.forEach((item) => {
+          item.style.display =
+            category === "all" || item.classList.contains(category)
+              ? "block"
+              : "none";
+        });
+      }
+      function changeQty(index, value) {
+        cart[index].qty += value;
+        if (cart[index].qty <= 0) cart.splice(index, 1);
+        saveCart();
+        renderCart();
+      }
+      function showToast(message) {
+        const toast = document.getElementById("toast");
+        toast.innerText = message;
+        toast.classList.add("show");
+
+        setTimeout(() => {
+          toast.classList.remove("show");
+        }, 2000);
+      }
+      document
+        .querySelector(".search-box")
+        .addEventListener("input", function () {
+          const value = this.value.toLowerCase();
+          document.querySelectorAll(".menu-item").forEach((item) => {
+            item.style.display = item
+              .querySelector("h3")
+              .innerText.toLowerCase()
+              .includes(value)
+              ? "block"
+              : "none";
+          });
+        });
+      renderCart();
+    </script>
+  </body>
+</html>

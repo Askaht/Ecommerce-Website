@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Checkout</title>
+  </head>
+  <body class="checkoutpage">
+    <link rel="stylesheet" href="Style.css" />
+
+    <div class="checkout-container">
+      <h1>Checkout</h1>
+
+      <div class="checkout-items" id="checkout-items"></div>
+
+      <div class="checkout-total">
+        <span>Total</span>
+        <span>₹<span id="checkout-total"></span></span>
+      </div>
+
+      <button class="checkout-btn" onclick="payNow()">Pay Now</button>
+      <button class="back-btn" onclick="window.location.href='index.html'">
+        ← Back to Menu
+      </button>
+    </div>
+
+    <script>
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      let total = 0;
+
+      const container = document.getElementById("checkout-items");
+      cart.forEach((item) => {
+        total += item.price;
+        container.innerHTML += `<p>${item.name} - ₹${item.price}</p>`;
+      });
+
+      document.getElementById("checkout-total").innerText = total;
+
+      if (!localStorage.getItem("isRegister")) {
+        alert("You must register Firts!");
+        window.location.href = "register.html";
+      }
+
+      function placeOrder() {
+        alert("🎉 Order Placed Successfully!");
+        localStorage.removeItem("cart");
+        window.location.href = "index.html";
+      }
+    </script>
+  </body>
+</html>

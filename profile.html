@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Profile | Sangam</title>
+    <link rel="stylesheet" href="Style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>My Profile</h1>
+
+      <div class="profile-card">
+        <h2 id="username">User Name</h2>
+        <div>
+          <label>Name:</label>
+          <input type="text" id="name" readonly />
+        </div>
+        <div>
+          <label>Email:</label>
+          <input type="email" id="email" readonly />
+        </div>
+        <div>
+          <label>Phone:</label>
+          <input type="tel" id="phone" readonly />
+        </div>
+      </div>
+
+      <h2 style="text-align: center; color: #333; margin-bottom: 20px">
+        My Addresses
+      </h2>
+      <div id="address-list"></div>
+      <button id="add-address-btn">+ Add New Address</button>
+    </div>
+
+    <div id="address-modal" class="modal">
+      <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h2>Add New Address</h2>
+        <label>Address Name</label>
+        <input type="text" id="addr-title" placeholder="Home, Office etc." />
+        <label>Street</label>
+        <input type="text" id="addr-street" placeholder="Street Address" />
+        <label>City</label>
+        <input type="text" id="addr-city" placeholder="City" />
+        <label>State</label>
+        <input type="text" id="addr-state" placeholder="State" />
+        <label>ZIP Code</label>
+        <input type="text" id="addr-zip" placeholder="ZIP / Postal Code" />
+        <label>Phone</label>
+        <input type="text" id="addr-phone" placeholder="Phone Number" />
+        <button id="save-address">Save Address</button>
+      </div>
+    </div>
+
+    <script>
+      window.onload = () => {
+        const user = JSON.parse(localStorage.getItem("user"));
+        if (user) {
+          document.getElementById("username").innerText = user.name;
+          document.getElementById("name").value = user.name;
+          document.getElementById("email").value = user.email;
+          document.getElementById("phone").value = user.phone || user.number;
+        } else {
+          alert("No user found. Please register first.");
+          window.location.href = "register.html";
+        }
+
+        displayAddresses();
+      };
+
+      function getAddresses() {
+        return JSON.parse(localStorage.getItem("addresses")) || [];
+      }
+
+      function displayAddresses() {
+        const list = document.getElementById("address-list");
+        list.innerHTML = "";
+        const addresses = getAddresses();
+
+        if (addresses.length === 0) {
+          list.innerHTML =
+            "<p style='text-align:center; color:#555;'>No addresses added yet.</p>";
+          return;
+        }
+
+        addresses.forEach((addr, index) => {
+          const div = document.createElement("div");
+          div.className = "address-card";
+          div.innerHTML = `
+          <h3>${addr.title}</h3>
+          <p>${addr.street}, ${addr.city}, ${addr.state} - ${addr.zip}</p>
+          <p>${addr.phone}</p>
+          <button onclick="removeAddress(${index})">Remove</button>
+        `;
+          list.appendChild(div);
+        });
+      }
+      function removeAddress(index) {
+        let addresses = getAddresses();
+        addresses.splice(index, 1);
+        localStorage.setItem("addresses", JSON.stringify(addresses));
+        displayAddresses();
+      }
+
+      const modal = document.getElementById("address-modal");
+      const addBtn = document.getElementById("add-address-btn");
+      const closeModal = document.querySelector(".close-modal");
+      const saveBtn = document.getElementById("save-address");
+
+      addBtn.onclick = () => {
+        modal.style.display = "block";
+        clearModalInputs();
+      };
+
+      closeModal.onclick = () => (modal.style.display = "none");
+      window.onclick = (e) => {
+        if (e.target == modal) modal.style.display = "none";
+      };
+
+      function clearModalInputs() {
+        document.getElementById("addr-title").value = "";
+        document.getElementById("addr-street").value = "";
+        document.getElementById("addr-city").value = "";
+        document.getElementById("addr-state").value = "";
+        document.getElementById("addr-zip").value = "";
+        document.getElementById("addr-phone").value = "";
+      }
+
+      saveBtn.onclick = () => {
+        const title = document.getElementById("addr-title").value.trim();
+        const street = document.getElementById("addr-street").value.trim();
+        const city = document.getElementById("addr-city").value.trim();
+        const state = document.getElementById("addr-state").value.trim();
+        const zip = document.getElementById("addr-zip").value.trim();
+        const phone = document.getElementById("addr-phone").value.trim();
+
+        if (!title || !street || !city || !state || !zip || !phone) {
+          alert("All fields are required!");
+          return;
+        }
+
+        const addresses = getAddresses();
+        addresses.push({ title, street, city, state, zip, phone });
+        localStorage.setItem("addresses", JSON.stringify(addresses));
+
+        displayAddresses();
+        modal.style.display = "none";
+      };
+    </script>
+  </body>
+</html>

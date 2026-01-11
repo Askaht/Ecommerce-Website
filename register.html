@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registation....</title>
+    <link rel="stylesheet" href="Style.css" />
+  </head>
+  <body class="registerbody">
+    <div class="registration-card">
+      <form id="registeruser">
+        <h1>User Registration</h1>
+        <div>
+          <label for="name">Name:</label>
+          <input
+            type="text"
+            id="name"
+            placeholder="Enter Name..."
+            autofocus
+            required
+          />
+        </div>
+        <div>
+          <label for="email">Email:</label>
+          <input
+            type="email"
+            id="email"
+            placeholder="Enter Email..."
+            required
+          />
+        </div>
+        <div>
+          <label for="number">Mobile No:</label>
+          <input
+            type="number"
+            id="number"
+            placeholder="Enter Number..."
+            required
+          />
+        </div>
+        <div>
+          <label for="password">Password:</label>
+          <input
+            type="password"
+            id="password"
+            placeholder="Enter Password..."
+            required
+          />
+        </div>
+        <div>
+          <label for="confirmPassword">Confirm Password:</label>
+          <input
+            type="password"
+            id="confirmPassword"
+            placeholder="Confirm Password..."
+            required
+          />
+        </div>
+        <div>
+          <label for="dob">DOB:</label>
+          <input type="date" id="dob" required />
+        </div>
+        <div>
+          <input type="submit" id="btn" value="Register" />
+        </div>
+        <div class="login-link">
+          Already have an account? <a href="login.html">Login Here</a>
+        </div>
+      </form>
+    </div>
+
+    <script>
+      const form = document.getElementById("registeruser");
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const number = document.getElementById("number").value.trim();
+        const password = document.getElementById("password").value;
+        const confirmPassword =
+          document.getElementById("confirmPassword").value;
+        const dob = document.getElementById("dob").value;
+
+        if (
+          !name ||
+          !email ||
+          !number ||
+          !password ||
+          !confirmPassword ||
+          !dob
+        ) {
+          alert("All fields are required!");
+          return;
+        }
+
+        if (password.length < 6) {
+          alert("Password must be at least 6 characters!");
+          return;
+        }
+
+        if (password !== confirmPassword) {
+          alert("Passwords do not match!");
+          return;
+        }
+        const user = { name, email, password, number, dob };
+        localStorage.setItem("user", JSON.stringify(user));
+
+        alert("Registration successful!");
+        window.location.href = "login.html";
+      });
+    </script>
+  </body>
+</html>
